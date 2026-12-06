@@ -1,47 +1,25 @@
-abstract class Car
-{
-//	public void drive()
-//	{
-//
-//	}
-	
-	public abstract void drive();
-	public abstract void fly();
-	
-	public void playMusic()
-	{
-		System.out.println("play music");
-	}
+ abstract  class A{
+    public abstract void show();
 }
-
-abstract class WagnoR extends Car
+//class B extends A{ this method is used for abstract class because we cant create obj of abstract.
+   // public void show()
+    //{
+     //   System.out.println("in B show");
+    //}
+//}
+public class Demo
 {
-//	public void fly()
-//	{
-//		System.out.println("Flying...");
-//	}
-	public void drive()
-	{
-		System.out.println("Driving...");
-	}
-}
-
-class UpdateWagnoR extends WagnoR   //concrete class
-{
-	public void fly()
-	{
-		System.out.println("flying...");
-	}
-}
-
-public class  Demo{
-    public static void main(String[] args) {
-
- //   	Car obj=new Car();
- //   	Car obj=new WagnoR();
-    	Car obj=new UpdateWagnoR();
-    	obj.drive();
-    	obj.playMusic();
-        obj.fly();
+    public static void main(String[]args)
+    {
+//A obj=new B();
+//obj.show();
+//we can use anonymous inner class instead of inhert 
+A obj=new A() {
+    public void show()
+    {
+        System.out.println("in new show");//other method of method creation in object creation itself.
+    }
+};
+obj.show();
     }
 }
