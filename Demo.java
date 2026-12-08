@@ -1,25 +1,97 @@
- abstract  class A{
-    public abstract void show();
-}
-//class B extends A{ this method is used for abstract class because we cant create obj of abstract.
-   // public void show()
-    //{
-     //   System.out.println("in B show");
-    //}
-//}
-public class Demo
+
+/*
+
+abstract class Computer
 {
-    public static void main(String[]args)
-    {
-//A obj=new B();
-//obj.show();
-//we can use anonymous inner class instead of inhert 
-A obj=new A() {
-    public void show()
-    {
-        System.out.println("in new show");//other method of method creation in object creation itself.
+//	public void code()
+//	{
+//		
+//	}
+	public abstract void code();
+}
+
+class Laptop extends Computer
+{
+	public void code()
+	{
+		System.out.println("code, compile, run");
+	}
+
+}
+
+class Desktop extends Computer
+{
+	public void code()
+	{
+		System.out.println("code, compile, faster");
+	}
+}
+class Developer
+{
+//	public void devApp(Laptop lap)
+	public void devApp(Computer lap)
+	{
+		lap.code();
+	}
+}
+
+public class Demo {
+    public static void main(String[] args) {
+//        Laptop lap=new Laptop();
+//        Desktop desk=new Desktop();
+        
+        Computer lap=new Laptop();
+        Computer desk=new Desktop();
+        
+        Developer navin=new Developer();
+        navin.devApp(lap);
+        
     }
-};
-obj.show();
+}
+*/
+
+
+
+interface Computer
+{
+	 void code();
+}
+
+class Laptop implements Computer
+{
+	public void code()
+	{
+		System.out.println("code, compile, run");
+	}
+
+}
+
+class Desktop implements Computer
+{
+	public void code()
+	{
+		System.out.println("code, compile, faster");
+	}
+}
+class Developer
+{
+//	public void devApp(Laptop lap)
+	public void devApp(Computer lap)
+	{
+		lap.code();
+	}
+}
+
+public class Demo {
+    public static void main(String[] args) {
+//        Laptop lap=new Laptop();
+//        Desktop desk=new Desktop();
+        
+        Computer lap=new Laptop();
+        Computer desk=new Desktop();
+        
+        Developer navin=new Developer();
+        navin.devApp(lap);
+        
     }
 }
