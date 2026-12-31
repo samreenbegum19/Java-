@@ -1,97 +1,28 @@
-
-/*
-
-abstract class Computer
+enum Status
 {
-//	public void code()
-//	{
-//		
-//	}
-	public abstract void code();
+    Running,Failed,Pending,Sucess;
 }
 
-class Laptop extends Computer
-{
-	public void code()
-	{
-		System.out.println("code, compile, run");
-	}
-
-}
-
-class Desktop extends Computer
-{
-	public void code()
-	{
-		System.out.println("code, compile, faster");
-	}
-}
-class Developer
-{
-//	public void devApp(Laptop lap)
-	public void devApp(Computer lap)
-	{
-		lap.code();
-	}
-}
 
 public class Demo {
-    public static void main(String[] args) {
-//        Laptop lap=new Laptop();
-//        Desktop desk=new Desktop();
-        
-        Computer lap=new Laptop();
-        Computer desk=new Desktop();
-        
-        Developer navin=new Developer();
-        navin.devApp(lap);
-        
-    }
-}
-*/
-
-
-
-interface Computer
+    public static void main(String args[])
+    {
+Status s = Status.Running;
+if(s==Status.Running)
 {
-	 void code();
+    System.out.println("All good");
 }
-
-class Laptop implements Computer
+else if(s==Status.Failed)
 {
-	public void code()
-	{
-		System.out.println("code, compile, run");
-	}
-
+System.out.println("Try again");
 }
-
-class Desktop implements Computer
+else if(s==Status.Pending)
 {
-	public void code()
-	{
-		System.out.println("code, compile, faster");
-	}
+System.out.println("Please wait");
 }
-class Developer
+else 
 {
-//	public void devApp(Laptop lap)
-	public void devApp(Computer lap)
-	{
-		lap.code();
-	}
+    System.out.println("Done");
 }
-
-public class Demo {
-    public static void main(String[] args) {
-//        Laptop lap=new Laptop();
-//        Desktop desk=new Desktop();
-        
-        Computer lap=new Laptop();
-        Computer desk=new Desktop();
-        
-        Developer navin=new Developer();
-        navin.devApp(lap);
-        
     }
 }
